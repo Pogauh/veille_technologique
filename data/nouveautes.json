@@ -1,5 +1,17 @@
 {
-  "date": "2026-11-30",
-  "resume_du_jour": "",
-  "items": []
+  "date": "2026-12-01",
+  "resume_du_jour": "Journée calme. Spring AI 2.1 déprécie l'API ChatMemory au profit de la Session API, avec un guide de migration. Aucune nouvelle alerte de sécurité Spring publiée depuis le 19 novembre. Les sources inside.java et InfoQ étaient inaccessibles depuis cet environnement.",
+  "items": [
+    {
+      "titre": "Spring AI 2.1 : de ChatMemory vers la Session API",
+      "url": "https://spring.io/blog/2026/11/30/spring-ai-chat-memory-to-session-api",
+      "source": "spring.io",
+      "date_publication": "2026-11-30",
+      "theme": "java",
+      "resume": "Spring AI 2.1 déprécie ChatMemory, ses dépôts et MessageChatMemoryAdvisor, qui seront retirés en 3.0.0. La Session API conserve l'historique complet, appels d'outils compris, et ne présente au modèle qu'une vue compactée. Un identifiant de session devient obligatoire, les conversations existantes ne sont pas migrées et les sessions expirent après 60 jours par défaut.",
+      "importance": "Les équipes utilisant la mémoire de conversation Spring AI doivent planifier la migration avant la 3.0.0.",
+      "action": "migrer",
+      "confiance": "elevee"
+    }
+  ]
 }

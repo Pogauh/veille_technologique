@@ -3,6 +3,21 @@
 > Flux RSS : https://pogauh.github.io/veille_technologique/feed.xml
 
 
+## 2026-12-01
+
+**Résumé du jour.** Journée calme. Spring AI 2.1 déprécie l'API ChatMemory au profit de la Session API, avec un guide de migration. Aucune nouvelle alerte de sécurité Spring publiée depuis le 19 novembre. Les sources inside.java et InfoQ étaient inaccessibles depuis cet environnement.
+
+
+### Java
+
+#### [Spring AI 2.1 : de ChatMemory vers la Session API](https://spring.io/blog/2026/11/30/spring-ai-chat-memory-to-session-api)
+*spring.io · publié le 2026-11-30 · confiance : élevée · action : migrer*
+
+Spring AI 2.1 déprécie ChatMemory, ses dépôts et MessageChatMemoryAdvisor, qui seront retirés en 3.0.0. La Session API conserve l'historique complet, appels d'outils compris, et ne présente au modèle qu'une vue compactée. Un identifiant de session devient obligatoire, les conversations existantes ne sont pas migrées et les sessions expirent après 60 jours par défaut.
+
+**Pourquoi c'est important :** Les équipes utilisant la mémoire de conversation Spring AI doivent planifier la migration avant la 3.0.0.
+
+
 ## 2026-11-28
 
 **Résumé du jour.** Journée calme (samedi, semaine de Thanksgiving). Deux failles critiques de Spring Boot publiées le 19/11 n'étaient pas encore dans la veille : contournement d'autorisation sur les endpoints Actuator et désactivation de la sécurité par défaut sur Cloud Foundry. Corrigées en 4.0.10 et 4.1.3. Côté JVM, la JEP 545 (ZGC) cible JDK 28 pour accélérer le démarrage.
