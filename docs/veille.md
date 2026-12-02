@@ -3,6 +3,21 @@
 > Flux RSS : https://pogauh.github.io/veille_technologique/feed.xml
 
 
+## 2026-12-02
+
+**Résumé du jour.** Journée calme. L'équipe Spring présente Stream-Source, une bibliothèque légère de streaming de données pensée pour les threads virtuels. Aucune nouvelle alerte de sécurité Spring n'a été publiée depuis le 19 novembre.
+
+
+### Java
+
+#### [Stream-Source : une bibliothèque de streaming de données adaptée aux threads virtuels](https://spring.io/blog/2026/12/01/stream-source-announcement)
+*spring.io · publié le 2026-12-01 · confiance : élevée · action : surveiller*
+
+L'équipe Spring annonce Stream-Source, une bibliothèque Java sans dépendance Spring (seulement JSpecify et SLF4J) qui fournit des briques de streaming adaptées aux threads virtuels. Elle exige Java 17 au minimum et en est à la version 0.8.0, avec une version 1.0 annoncée pour mai 2027.
+
+**Pourquoi c'est important :** Une option à évaluer pour du streaming bloquant à grande échelle avec Loom, sans passer à une approche entièrement asynchrone.
+
+
 ## 2026-12-01
 
 **Résumé du jour.** Journée calme. Spring AI 2.1 déprécie l'API ChatMemory au profit de la Session API, avec un guide de migration. Aucune nouvelle alerte de sécurité Spring publiée depuis le 19 novembre. Les sources inside.java et InfoQ étaient inaccessibles depuis cet environnement.
@@ -472,26 +487,4 @@ La newsletter Java Weekly n°666 signale que le JEP 540, une API JSON simple en 
 La page des releases GitHub de Quarkus liste une préversion 4.0.0.Beta1 publiée le 1er octobre. Elle fixerait Java 21 comme version minimale et intégrerait Hibernate 8 ainsi que Jakarta REST 4. Publication juste en dehors de la fenêtre de 72 h ; le détail des changements cassants n'a pas pu être lu sur le blog officiel.
 
 **Pourquoi c'est important :** Une majeure avec baseline Java 21 impose de planifier dès maintenant la migration des applications Quarkus.
-
-
-## 2026-10-02
-
-**Résumé du jour.** Journée calme côté Java, hexagonal et C4 : aucune release majeure vérifiée dans la fenêtre. Deux avis de sécurité à sévérité élevée touchent jackson-core (DoS) ; les correctifs sont disponibles dans les branches 2.18, 2.21, 2.22 et 3.x.
-
-
-### Sécurité
-
-#### [jackson-core : consommation mémoire non bornée dans UTF8DataInputJsonParser (DoS)](https://github.com/advisories/GHSA-7hhh-6rmp-j9qf)
-*GitHub Security Advisories · publié le 2026-10-01 · confiance : élevée · action : corriger*
-
-CVE-2026-89425, gravité haute (CVSS 7.5). Le parseur DataInput construit le message d'erreur d'un jeton invalide sans respecter maxErrorTokenLength, d'où un risque d'OutOfMemoryError. Concerne jackson-core 2.8.0 à 2.18.10, 2.19.0 à 2.21.6, 2.22.0 à 2.22.2 et tools.jackson.core 3.x ; corrigé en 2.18.11, 2.21.7, 2.22.3, 3.1.7 et 3.2.3. L'avis a été publié upstream le 22/09 et référencé par GitHub le 01/10.
-
-**Pourquoi c'est important :** Jackson est présent dans presque toutes les applications Spring : le risque de déni de service justifie une montée de version.
-
-#### [jackson-core : ReDoS quadratique dans NumberInput.PATTERN_FLOAT](https://github.com/advisories/GHSA-p6pp-m3f8-5c89)
-*GitHub Security Advisories · publié le 2026-10-01 · confiance : élevée · action : corriger*
-
-CVE-2026-89407, gravité haute (CVSS 7.5). L'expression régulière de lecture des flottants a un comportement quadratique sur certaines entrées, et la limite appliquée est maxStringLength (20 M de caractères) plutôt que maxNumberLength. Concerne jackson-core 2.17.0 à 2.18.10, 2.19.0 à 2.21.6, 2.22.0 à 2.22.2 et 3.0.0 à 3.2.1 ; corrigé en 2.18.11, 2.21.7, 2.22.3, 3.1.7 et 3.2.2. Avis publié upstream le 22/09.
-
-**Pourquoi c'est important :** Quelques requêtes JSON forgées peuvent saturer les threads d'un service exposé ; à traiter avec le correctif précédent.
 
