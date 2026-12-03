@@ -1,17 +1,1 @@
-{
-  "date": "2026-12-02",
-  "resume_du_jour": "Journée calme. L'équipe Spring présente Stream-Source, une bibliothèque légère de streaming de données pensée pour les threads virtuels. Aucune nouvelle alerte de sécurité Spring n'a été publiée depuis le 19 novembre.",
-  "items": [
-    {
-      "titre": "Stream-Source : une bibliothèque de streaming de données adaptée aux threads virtuels",
-      "url": "https://spring.io/blog/2026/12/01/stream-source-announcement",
-      "source": "spring.io",
-      "date_publication": "2026-12-01",
-      "theme": "java",
-      "resume": "L'équipe Spring annonce Stream-Source, une bibliothèque Java sans dépendance Spring (seulement JSpecify et SLF4J) qui fournit des briques de streaming adaptées aux threads virtuels. Elle exige Java 17 au minimum et en est à la version 0.8.0, avec une version 1.0 annoncée pour mai 2027.",
-      "importance": "Une option à évaluer pour du streaming bloquant à grande échelle avec Loom, sans passer à une approche entièrement asynchrone.",
-      "action": "surveiller",
-      "confiance": "elevee"
-    }
-  ]
-}
+{"date":"2026-12-03","resume_du_jour":"","items":[]}
