@@ -2,6 +2,19 @@
   "version": 1,
   "items": [
     {
+      "titre": "Spring AI Agent 0.8.0 : fondations typées pour agents en Java et Kotlin",
+      "url": "https://spring.io/blog/2026/12/03/spring-ai-agent-announcement",
+      "source": "spring.io",
+      "date_publication": "2026-12-03",
+      "theme": "java",
+      "resume": "L'équipe Spring présente Spring AI Agent 0.8.0, projet incubé dans spring-projects-experimental et bâti sur Spring AI 2.1. Il propose une abstraction Agent<I, O> typée, des graphes d'agents avec points d'interruption humaine, un support du protocole A2A et des extensions Kotlin. Une fusion dans Spring AI 3.0 est visée pour mai 2027.",
+      "importance": "Premier aperçu de la direction que prendra Spring AI pour les agents ; à suivre avant tout choix d'architecture agentique.",
+      "action": "surveiller",
+      "confiance": "elevee",
+      "id": "1cf085d0bfaa1ce2edac8ebd5a00224a668ebf60",
+      "date_ajout": "2026-12-04"
+    },
+    {
       "titre": "Stream-Source : une bibliothèque de streaming de données adaptée aux threads virtuels",
       "url": "https://spring.io/blog/2026/12/01/stream-source-announcement",
       "source": "spring.io",
@@ -575,6 +588,10 @@
     }
   ],
   "syntheses": [
+    {
+      "date": "2026-12-04",
+      "resume": "Journée calme. Le seul fait vérifié sur une source primaire est l'annonce de Spring AI Agent 0.8.0, un projet expérimental pour construire des agents typés en Java et Kotlin. Aucune alerte de sécurité nouvelle détectée sur Spring ni Jackson. Les sources OpenJDK, inside.java et InfoQ n'étaient pas joignables depuis cet environnement."
+    },
     {
       "date": "2026-12-02",
       "resume": "Journée calme. L'équipe Spring présente Stream-Source, une bibliothèque légère de streaming de données pensée pour les threads virtuels. Aucune nouvelle alerte de sécurité Spring n'a été publiée depuis le 19 novembre."

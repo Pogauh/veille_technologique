@@ -3,6 +3,21 @@
 > Flux RSS : https://pogauh.github.io/veille_technologique/feed.xml
 
 
+## 2026-12-04
+
+**Résumé du jour.** Journée calme. Le seul fait vérifié sur une source primaire est l'annonce de Spring AI Agent 0.8.0, un projet expérimental pour construire des agents typés en Java et Kotlin. Aucune alerte de sécurité nouvelle détectée sur Spring ni Jackson. Les sources OpenJDK, inside.java et InfoQ n'étaient pas joignables depuis cet environnement.
+
+
+### Java
+
+#### [Spring AI Agent 0.8.0 : fondations typées pour agents en Java et Kotlin](https://spring.io/blog/2026/12/03/spring-ai-agent-announcement)
+*spring.io · publié le 2026-12-03 · confiance : élevée · action : surveiller*
+
+L'équipe Spring présente Spring AI Agent 0.8.0, projet incubé dans spring-projects-experimental et bâti sur Spring AI 2.1. Il propose une abstraction Agent<I, O> typée, des graphes d'agents avec points d'interruption humaine, un support du protocole A2A et des extensions Kotlin. Une fusion dans Spring AI 3.0 est visée pour mai 2027.
+
+**Pourquoi c'est important :** Premier aperçu de la direction que prendra Spring AI pour les agents ; à suivre avant tout choix d'architecture agentique.
+
+
 ## 2026-12-02
 
 **Résumé du jour.** Journée calme. L'équipe Spring présente Stream-Source, une bibliothèque légère de streaming de données pensée pour les threads virtuels. Aucune nouvelle alerte de sécurité Spring n'a été publiée depuis le 19 novembre.
