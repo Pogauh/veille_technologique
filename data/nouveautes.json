@@ -1,16 +1,27 @@
 {
-  "date": "2026-12-04",
-  "resume_du_jour": "Journée calme. Le seul fait vérifié sur une source primaire est l'annonce de Spring AI Agent 0.8.0, un projet expérimental pour construire des agents typés en Java et Kotlin. Aucune alerte de sécurité nouvelle détectée sur Spring ni Jackson. Les sources OpenJDK, inside.java et InfoQ n'étaient pas joignables depuis cet environnement.",
+  "date": "2026-12-05",
+  "resume_du_jour": "Samedi calme. Côté sécurité, la faille « Java4Shell » (CVE-2026-114938) est désormais documentée avec identifiant et versions correctives, mais seulement via des sources secondaires : à recouper avec l'avis Oracle. Côté Spring, un billet pratique sur la gestion des secrets dynamiques avec Spring Vault.",
   "items": [
     {
-      "titre": "Spring AI Agent 0.8.0 : fondations typées pour agents en Java et Kotlin",
-      "url": "https://spring.io/blog/2026/12/03/spring-ai-agent-announcement",
+      "titre": "Java4Shell (CVE-2026-114938) : versions touchées et correctifs annoncés, à recouper",
+      "url": "https://watchtowr.com/intelligence/java4shell-cve-2026-114938-faq/",
+      "source": "watchtowr.com",
+      "date_publication": "2026-12-04",
+      "theme": "securite",
+      "resume": "Faille d'écriture hors limites dans le décodeur Base64 accéléré du JDK, pouvant mener à une exécution de code à distance (CVSS 3.1 de 8.1 selon les sources). Seraient touchés les JDK 17, 21, 25 et 27 ; correctifs annoncés : 17.0.21.1, 21.0.13.1, 25.0.5.1 et 27.0.1.1. Pas d'exploitation active signalée. Informations issues de sources secondaires, l'avis Oracle primaire n'a pas pu être consulté : confiance faible.",
+      "importance": "Un JDK de production peut être concerné : il faut identifier les versions déployées et préparer la mise à jour dès confirmation Oracle.",
+      "action": "corriger",
+      "confiance": "faible"
+    },
+    {
+      "titre": "Spring Vault : l'API ManagedSecret revisitée pour la rotation des secrets",
+      "url": "https://spring.io/blog/2026/12/04/vault-managed-secrets-revisited",
       "source": "spring.io",
-      "date_publication": "2026-12-03",
+      "date_publication": "2026-12-04",
       "theme": "java",
-      "resume": "L'équipe Spring présente Spring AI Agent 0.8.0, projet incubé dans spring-projects-experimental et bâti sur Spring AI 2.1. Il propose une abstraction Agent<I, O> typée, des graphes d'agents avec points d'interruption humaine, un support du protocole A2A et des extensions Kotlin. Une fusion dans Spring AI 3.0 est visée pour mai 2027.",
-      "importance": "Premier aperçu de la direction que prendra Spring AI pour les agents ; à suivre avant tout choix d'architecture agentique.",
-      "action": "surveiller",
+      "resume": "Mark Paluch présente l'API ManagedSecret, apparue avec Spring Vault 4.1 : on y déclare un secret et le code appelé à chaque création ou rotation. Une extension UsernamePassword facilite les identifiants dynamiques de base de données. Le billet signale un piège au démarrage lié à l'import Config Data. Première partie d'une série de deux.",
+      "importance": "Utile pour les équipes qui font tourner des identifiants de base de données sans redémarrer leurs applications Spring.",
+      "action": "lire",
       "confiance": "elevee"
     }
   ]

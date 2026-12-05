@@ -3,6 +3,31 @@
 > Flux RSS : https://pogauh.github.io/veille_technologique/feed.xml
 
 
+## 2026-12-05
+
+**Résumé du jour.** Samedi calme. Côté sécurité, la faille « Java4Shell » (CVE-2026-114938) est désormais documentée avec identifiant et versions correctives, mais seulement via des sources secondaires : à recouper avec l'avis Oracle. Côté Spring, un billet pratique sur la gestion des secrets dynamiques avec Spring Vault.
+
+
+### Java
+
+#### [Spring Vault : l'API ManagedSecret revisitée pour la rotation des secrets](https://spring.io/blog/2026/12/04/vault-managed-secrets-revisited)
+*spring.io · publié le 2026-12-04 · confiance : élevée · action : lire*
+
+Mark Paluch présente l'API ManagedSecret, apparue avec Spring Vault 4.1 : on y déclare un secret et le code appelé à chaque création ou rotation. Une extension UsernamePassword facilite les identifiants dynamiques de base de données. Le billet signale un piège au démarrage lié à l'import Config Data. Première partie d'une série de deux.
+
+**Pourquoi c'est important :** Utile pour les équipes qui font tourner des identifiants de base de données sans redémarrer leurs applications Spring.
+
+
+### Sécurité
+
+#### [Java4Shell (CVE-2026-114938) : versions touchées et correctifs annoncés, à recouper](https://watchtowr.com/intelligence/java4shell-cve-2026-114938-faq/)
+*watchtowr.com · publié le 2026-12-04 · confiance : faible · action : corriger*
+
+Faille d'écriture hors limites dans le décodeur Base64 accéléré du JDK, pouvant mener à une exécution de code à distance (CVSS 3.1 de 8.1 selon les sources). Seraient touchés les JDK 17, 21, 25 et 27 ; correctifs annoncés : 17.0.21.1, 21.0.13.1, 25.0.5.1 et 27.0.1.1. Pas d'exploitation active signalée. Informations issues de sources secondaires, l'avis Oracle primaire n'a pas pu être consulté : confiance faible.
+
+**Pourquoi c'est important :** Un JDK de production peut être concerné : il faut identifier les versions déployées et préparer la mise à jour dès confirmation Oracle.
+
+
 ## 2026-12-04
 
 **Résumé du jour.** Journée calme. Le seul fait vérifié sur une source primaire est l'annonce de Spring AI Agent 0.8.0, un projet expérimental pour construire des agents typés en Java et Kotlin. Aucune alerte de sécurité nouvelle détectée sur Spring ni Jackson. Les sources OpenJDK, inside.java et InfoQ n'étaient pas joignables depuis cet environnement.
@@ -480,26 +505,4 @@ Selon un article du blog Java d'Oracle relevé via un moteur de recherche (page 
 L'équipe Spring regroupe désormais ses correctifs sur un seul jour par mois, le jeudi suivant le troisième lundi. Elle explique avoir reçu près de 80 signalements de sécurité par mois depuis mars et corrigé plus de 160 CVE ; la page des avis de sécurité est refondue avec filtres par gravité et projet. Le premier lot de correctifs est annoncé pour le 22 octobre 2026. Publication hors fenêtre de 72 h, retenue comme article de fond récent.
 
 **Pourquoi c'est important :** Les équipes doivent caler leurs montées de version Spring sur ce rythme mensuel et s'attendre à un volume élevé de correctifs de sécurité.
-
-
-## 2026-10-05
-
-**Résumé du jour.** Veille réduite : plusieurs sources primaires (openjdk.org, quarkus.io, inside.java) étaient inaccessibles depuis l'environnement. À retenir : Quarkus 4.0.0.Beta1 (Java 21 minimum) et deux JEP ciblant JDK 28 signalés par Baeldung, à confirmer. Aucune alerte de sécurité nouvelle vérifiée.
-
-
-### Java
-
-#### [JEP 540 : API JSON simple (incubation) ciblée pour JDK 28](https://www.baeldung.com/java-weekly-666)
-*baeldung.com · publié le 2026-10-02 · confiance : faible · action : surveiller*
-
-La newsletter Java Weekly n°666 signale que le JEP 540, une API JSON simple en incubation, a été ciblé pour JDK 28 le 2 octobre. Elle mentionne aussi le JEP 541, qui déprécie le port macOS/x64 en vue de sa suppression. Informations relayées par une source secondaire, non recoupées avec openjdk.org (inaccessible).
-
-**Pourquoi c'est important :** Une API JSON dans le JDK pourrait à terme réduire la dépendance à Jackson ou Gson pour les cas simples.
-
-#### [Quarkus 4.0.0.Beta1 : première bêta de la prochaine version majeure](https://github.com/quarkusio/quarkus/releases)
-*github.com/quarkusio/quarkus · publié le 2026-10-01 · confiance : élevée · action : surveiller*
-
-La page des releases GitHub de Quarkus liste une préversion 4.0.0.Beta1 publiée le 1er octobre. Elle fixerait Java 21 comme version minimale et intégrerait Hibernate 8 ainsi que Jakarta REST 4. Publication juste en dehors de la fenêtre de 72 h ; le détail des changements cassants n'a pas pu être lu sur le blog officiel.
-
-**Pourquoi c'est important :** Une majeure avec baseline Java 21 impose de planifier dès maintenant la migration des applications Quarkus.
 
