@@ -3,6 +3,21 @@
 > Flux RSS : https://pogauh.github.io/veille_technologique/feed.xml
 
 
+## 2026-12-09
+
+**Résumé du jour.** Journée calme. Seule nouveauté vérifiée à la source : l'expérimentation spring-compose-html, qui permet de rendre du HTML côté serveur avec Spring à partir de fonctions Kotlin composables. Aucune alerte de sécurité nouvelle identifiée sur la fenêtre.
+
+
+### Java
+
+#### [spring-compose-html : rendu HTML serveur typé avec Spring et Compose HTML](https://spring.io/blog/2026/12/08/fullstack-rendering-with-spring-and-compose-html)
+*spring.io · publié le 2026-12-08 · confiance : élevée · action : surveiller*
+
+Sébastien Deleuze présente une intégration expérimentale entre Spring (MVC ou WebFlux) et Compose HTML pour produire du HTML côté serveur via des fonctions Kotlin composables, avec hydratation optionnelle côté client. Le reste de l'application peut rester en Java. Les bibliothèques ne sont pas publiées (0.1.0-SNAPSHOT à compiler soi-même) et les API vont évoluer ; les gains de performance annoncés face à Thymeleaf sont issus d'un benchmark de l'auteur.
+
+**Pourquoi c'est important :** Piste de moteur de rendu alternatif aux templates classiques, à garder à l'œil mais trop précoce pour un usage en production.
+
+
 ## 2026-12-05
 
 **Résumé du jour.** Samedi calme. Côté sécurité, la faille « Java4Shell » (CVE-2026-114938) est désormais documentée avec identifiant et versions correctives, mais seulement via des sources secondaires : à recouper avec l'avis Oracle. Côté Spring, un billet pratique sur la gestion des secrets dynamiques avec Spring Vault.

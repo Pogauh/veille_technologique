@@ -1,5 +1,17 @@
 {
-  "date": "2026-12-08",
-  "resume_du_jour": "",
-  "items": []
+  "date": "2026-12-09",
+  "resume_du_jour": "Journée calme. Seule nouveauté vérifiée à la source : l'expérimentation spring-compose-html, qui permet de rendre du HTML côté serveur avec Spring à partir de fonctions Kotlin composables. Aucune alerte de sécurité nouvelle identifiée sur la fenêtre.",
+  "items": [
+    {
+      "titre": "spring-compose-html : rendu HTML serveur typé avec Spring et Compose HTML",
+      "url": "https://spring.io/blog/2026/12/08/fullstack-rendering-with-spring-and-compose-html",
+      "source": "spring.io",
+      "date_publication": "2026-12-08",
+      "theme": "java",
+      "resume": "Sébastien Deleuze présente une intégration expérimentale entre Spring (MVC ou WebFlux) et Compose HTML pour produire du HTML côté serveur via des fonctions Kotlin composables, avec hydratation optionnelle côté client. Le reste de l'application peut rester en Java. Les bibliothèques ne sont pas publiées (0.1.0-SNAPSHOT à compiler soi-même) et les API vont évoluer ; les gains de performance annoncés face à Thymeleaf sont issus d'un benchmark de l'auteur.",
+      "importance": "Piste de moteur de rendu alternatif aux templates classiques, à garder à l'œil mais trop précoce pour un usage en production.",
+      "action": "surveiller",
+      "confiance": "elevee"
+    }
+  ]
 }
