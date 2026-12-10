@@ -3,6 +3,38 @@
 > Flux RSS : https://pogauh.github.io/veille_technologique/feed.xml
 
 
+## 2026-12-10
+
+**Résumé du jour.** Alerte sécurité : CVE-2026-123885 (RCE via JMX, gravité haute) dans Spring Tools, corrigée par Spring Tools 5.5.0 et la version 2.5.0 pour VS Code. Spring Tools 5.5.0 enrichit aussi le support des agents IA. Côté Spring AI, un article détaille ModelGraphAgent, des agents modélisés comme graphes typés. Aucune actualité notable aujourd'hui sur l'architecture hexagonale ni C4.
+
+
+### Java
+
+#### [Spring Tools 5.5.0 : vue de structure logique et support des agents IA](https://spring.io/blog/2026/12/09/spring-tools-5-5-0-released)
+*spring.io · publié le 2026-12-09 · confiance : élevée · action : migrer*
+
+La version 5.5.0 enrichit la vue Logical Structure, qui montre les éléments des dépendances et met en évidence les changements, y compris ceux faits par un agent. Le plugin Claude Code progresse et des variantes existent pour Codex, Copilot CLI et OpenCode. La distribution passe à Eclipse 2026-12 et corrige la CVE-2026-123885.
+
+**Pourquoi c'est important :** Version à installer en priorité pour le correctif de sécurité, avec des gains d'outillage au quotidien.
+
+#### [Spring AI : ModelGraphAgent, des agents modélisés comme graphes typés](https://spring.io/blog/2026/12/09/spring-ai-modelgraphagent)
+*spring.io · publié le 2026-12-09 · confiance : élevée · action : lire*
+
+Eric Bottard présente ModelGraphAgent : nœuds (appels de modèle, outils, fonctions Java, sous-agents) et arêtes forment un graphe typé vérifié à la compilation. Parallélisme, hooks et checkpoints permettent la reprise après incident et les pauses avec validation humaine. L'auteur précise qu'un simple appel de code reste préférable quand le flux de contrôle n'est pas le difficile.
+
+**Pourquoi c'est important :** Utile pour structurer proprement des workflows d'agents dans une application Spring.
+
+
+### Sécurité
+
+#### [CVE-2026-123885 : exécution de code à distance via JMX dans Spring Tools](https://spring.io/security/cve-2026-123885)
+*spring.io · publié le 2026-12-09 · confiance : élevée · action : corriger*
+
+Faille de gravité haute : exécution de code à distance via JMX lorsque des applications Spring Boot sont lancées depuis Spring Tools avec le mode d'informations en direct activé. Concerne Spring Tools pour Eclipse 5.4.1 et antérieures, et pour VS Code/Cursor/Theia 2.4.1 et antérieures. Correctifs : 5.5.0 et 2.5.0 ; contournement : désactiver le mode live information.
+
+**Pourquoi c'est important :** Les postes de développement exécutant des applications depuis l'IDE sont exposés ; la mise à jour est rapide.
+
+
 ## 2026-12-09
 
 **Résumé du jour.** Journée calme. Seule nouveauté vérifiée à la source : l'expérimentation spring-compose-html, qui permet de rendre du HTML côté serveur avec Spring à partir de fonctions Kotlin composables. Aucune alerte de sécurité nouvelle identifiée sur la fenêtre.

@@ -1,16 +1,38 @@
 {
-  "date": "2026-12-09",
-  "resume_du_jour": "Journée calme. Seule nouveauté vérifiée à la source : l'expérimentation spring-compose-html, qui permet de rendre du HTML côté serveur avec Spring à partir de fonctions Kotlin composables. Aucune alerte de sécurité nouvelle identifiée sur la fenêtre.",
+  "date": "2026-12-10",
+  "resume_du_jour": "Alerte sécurité : CVE-2026-123885 (RCE via JMX, gravité haute) dans Spring Tools, corrigée par Spring Tools 5.5.0 et la version 2.5.0 pour VS Code. Spring Tools 5.5.0 enrichit aussi le support des agents IA. Côté Spring AI, un article détaille ModelGraphAgent, des agents modélisés comme graphes typés. Aucune actualité notable aujourd'hui sur l'architecture hexagonale ni C4.",
   "items": [
     {
-      "titre": "spring-compose-html : rendu HTML serveur typé avec Spring et Compose HTML",
-      "url": "https://spring.io/blog/2026/12/08/fullstack-rendering-with-spring-and-compose-html",
+      "titre": "CVE-2026-123885 : exécution de code à distance via JMX dans Spring Tools",
+      "url": "https://spring.io/security/cve-2026-123885",
       "source": "spring.io",
-      "date_publication": "2026-12-08",
+      "date_publication": "2026-12-09",
+      "theme": "securite",
+      "resume": "Faille de gravité haute : exécution de code à distance via JMX lorsque des applications Spring Boot sont lancées depuis Spring Tools avec le mode d'informations en direct activé. Concerne Spring Tools pour Eclipse 5.4.1 et antérieures, et pour VS Code/Cursor/Theia 2.4.1 et antérieures. Correctifs : 5.5.0 et 2.5.0 ; contournement : désactiver le mode live information.",
+      "importance": "Les postes de développement exécutant des applications depuis l'IDE sont exposés ; la mise à jour est rapide.",
+      "action": "corriger",
+      "confiance": "elevee"
+    },
+    {
+      "titre": "Spring Tools 5.5.0 : vue de structure logique et support des agents IA",
+      "url": "https://spring.io/blog/2026/12/09/spring-tools-5-5-0-released",
+      "source": "spring.io",
+      "date_publication": "2026-12-09",
       "theme": "java",
-      "resume": "Sébastien Deleuze présente une intégration expérimentale entre Spring (MVC ou WebFlux) et Compose HTML pour produire du HTML côté serveur via des fonctions Kotlin composables, avec hydratation optionnelle côté client. Le reste de l'application peut rester en Java. Les bibliothèques ne sont pas publiées (0.1.0-SNAPSHOT à compiler soi-même) et les API vont évoluer ; les gains de performance annoncés face à Thymeleaf sont issus d'un benchmark de l'auteur.",
-      "importance": "Piste de moteur de rendu alternatif aux templates classiques, à garder à l'œil mais trop précoce pour un usage en production.",
-      "action": "surveiller",
+      "resume": "La version 5.5.0 enrichit la vue Logical Structure, qui montre les éléments des dépendances et met en évidence les changements, y compris ceux faits par un agent. Le plugin Claude Code progresse et des variantes existent pour Codex, Copilot CLI et OpenCode. La distribution passe à Eclipse 2026-12 et corrige la CVE-2026-123885.",
+      "importance": "Version à installer en priorité pour le correctif de sécurité, avec des gains d'outillage au quotidien.",
+      "action": "migrer",
+      "confiance": "elevee"
+    },
+    {
+      "titre": "Spring AI : ModelGraphAgent, des agents modélisés comme graphes typés",
+      "url": "https://spring.io/blog/2026/12/09/spring-ai-modelgraphagent",
+      "source": "spring.io",
+      "date_publication": "2026-12-09",
+      "theme": "java",
+      "resume": "Eric Bottard présente ModelGraphAgent : nœuds (appels de modèle, outils, fonctions Java, sous-agents) et arêtes forment un graphe typé vérifié à la compilation. Parallélisme, hooks et checkpoints permettent la reprise après incident et les pauses avec validation humaine. L'auteur précise qu'un simple appel de code reste préférable quand le flux de contrôle n'est pas le difficile.",
+      "importance": "Utile pour structurer proprement des workflows d'agents dans une application Spring.",
+      "action": "lire",
       "confiance": "elevee"
     }
   ]
