@@ -1,38 +1,16 @@
 {
-  "date": "2026-12-10",
-  "resume_du_jour": "Alerte sécurité : CVE-2026-123885 (RCE via JMX, gravité haute) dans Spring Tools, corrigée par Spring Tools 5.5.0 et la version 2.5.0 pour VS Code. Spring Tools 5.5.0 enrichit aussi le support des agents IA. Côté Spring AI, un article détaille ModelGraphAgent, des agents modélisés comme graphes typés. Aucune actualité notable aujourd'hui sur l'architecture hexagonale ni C4.",
+  "date": "2026-12-11",
+  "resume_du_jour": "Journée calme. Spring publie la seconde partie de sa série sur les secrets et certificats gérés avec Spring Vault (renouvellement automatique, SslBundle, mTLS). Aucune nouvelle alerte de sécurité repérée. Sources infoq.com et inside.java inaccessibles depuis la session : couverture JDK partielle.",
   "items": [
     {
-      "titre": "CVE-2026-123885 : exécution de code à distance via JMX dans Spring Tools",
-      "url": "https://spring.io/security/cve-2026-123885",
+      "titre": "Spring Vault : certificats TLS gérés et renouvelés automatiquement",
+      "url": "https://spring.io/blog/2026/12/10/vault-managed-certificates",
       "source": "spring.io",
-      "date_publication": "2026-12-09",
-      "theme": "securite",
-      "resume": "Faille de gravité haute : exécution de code à distance via JMX lorsque des applications Spring Boot sont lancées depuis Spring Tools avec le mode d'informations en direct activé. Concerne Spring Tools pour Eclipse 5.4.1 et antérieures, et pour VS Code/Cursor/Theia 2.4.1 et antérieures. Correctifs : 5.5.0 et 2.5.0 ; contournement : désactiver le mode live information.",
-      "importance": "Les postes de développement exécutant des applications depuis l'IDE sont exposés ; la mise à jour est rapide.",
-      "action": "corriger",
-      "confiance": "elevee"
-    },
-    {
-      "titre": "Spring Tools 5.5.0 : vue de structure logique et support des agents IA",
-      "url": "https://spring.io/blog/2026/12/09/spring-tools-5-5-0-released",
-      "source": "spring.io",
-      "date_publication": "2026-12-09",
+      "date_publication": "2026-12-10",
       "theme": "java",
-      "resume": "La version 5.5.0 enrichit la vue Logical Structure, qui montre les éléments des dépendances et met en évidence les changements, y compris ceux faits par un agent. Le plugin Claude Code progresse et des variantes existent pour Codex, Copilot CLI et OpenCode. La distribution passe à Eclipse 2026-12 et corrige la CVE-2026-123885.",
-      "importance": "Version à installer en priorité pour le correctif de sécurité, avec des gains d'outillage au quotidien.",
-      "action": "migrer",
-      "confiance": "elevee"
-    },
-    {
-      "titre": "Spring AI : ModelGraphAgent, des agents modélisés comme graphes typés",
-      "url": "https://spring.io/blog/2026/12/09/spring-ai-modelgraphagent",
-      "source": "spring.io",
-      "date_publication": "2026-12-09",
-      "theme": "java",
-      "resume": "Eric Bottard présente ModelGraphAgent : nœuds (appels de modèle, outils, fonctions Java, sous-agents) et arêtes forment un graphe typé vérifié à la compilation. Parallélisme, hooks et checkpoints permettent la reprise après incident et les pauses avec validation humaine. L'auteur précise qu'un simple appel de code reste préférable quand le flux de contrôle n'est pas le difficile.",
-      "importance": "Utile pour structurer proprement des workflows d'agents dans une application Spring.",
-      "action": "lire",
+      "resume": "Mark Paluch présente ManagedCertificate et CertificateContainer, qui lient une demande de certificat à son rôle Vault et planifient le renouvellement avant expiration. Spring Cloud Vault expose des SslBundle configurables par propriétés, avec un seuil d'expiration réglable, et l'article illustre le mTLS avec Spring Security X.509.",
+      "importance": "Permet d'automatiser la rotation des certificats TLS et mTLS dans les applications Spring Boot utilisant Vault.",
+      "action": "tester",
       "confiance": "elevee"
     }
   ]

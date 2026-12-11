@@ -3,6 +3,21 @@
 > Flux RSS : https://pogauh.github.io/veille_technologique/feed.xml
 
 
+## 2026-12-11
+
+**Résumé du jour.** Journée calme. Spring publie la seconde partie de sa série sur les secrets et certificats gérés avec Spring Vault (renouvellement automatique, SslBundle, mTLS). Aucune nouvelle alerte de sécurité repérée. Sources infoq.com et inside.java inaccessibles depuis la session : couverture JDK partielle.
+
+
+### Java
+
+#### [Spring Vault : certificats TLS gérés et renouvelés automatiquement](https://spring.io/blog/2026/12/10/vault-managed-certificates)
+*spring.io · publié le 2026-12-10 · confiance : élevée · action : tester*
+
+Mark Paluch présente ManagedCertificate et CertificateContainer, qui lient une demande de certificat à son rôle Vault et planifient le renouvellement avant expiration. Spring Cloud Vault expose des SslBundle configurables par propriétés, avec un seuil d'expiration réglable, et l'article illustre le mTLS avec Spring Security X.509.
+
+**Pourquoi c'est important :** Permet d'automatiser la rotation des certificats TLS et mTLS dans les applications Spring Boot utilisant Vault.
+
+
 ## 2026-12-10
 
 **Résumé du jour.** Alerte sécurité : CVE-2026-123885 (RCE via JMX, gravité haute) dans Spring Tools, corrigée par Spring Tools 5.5.0 et la version 2.5.0 pour VS Code. Spring Tools 5.5.0 enrichit aussi le support des agents IA. Côté Spring AI, un article détaille ModelGraphAgent, des agents modélisés comme graphes typés. Aucune actualité notable aujourd'hui sur l'architecture hexagonale ni C4.
