@@ -1,17 +1,5 @@
 {
-  "date": "2026-12-11",
-  "resume_du_jour": "Journée calme. Spring publie la seconde partie de sa série sur les secrets et certificats gérés avec Spring Vault (renouvellement automatique, SslBundle, mTLS). Aucune nouvelle alerte de sécurité repérée. Sources infoq.com et inside.java inaccessibles depuis la session : couverture JDK partielle.",
-  "items": [
-    {
-      "titre": "Spring Vault : certificats TLS gérés et renouvelés automatiquement",
-      "url": "https://spring.io/blog/2026/12/10/vault-managed-certificates",
-      "source": "spring.io",
-      "date_publication": "2026-12-10",
-      "theme": "java",
-      "resume": "Mark Paluch présente ManagedCertificate et CertificateContainer, qui lient une demande de certificat à son rôle Vault et planifient le renouvellement avant expiration. Spring Cloud Vault expose des SslBundle configurables par propriétés, avec un seuil d'expiration réglable, et l'article illustre le mTLS avec Spring Security X.509.",
-      "importance": "Permet d'automatiser la rotation des certificats TLS et mTLS dans les applications Spring Boot utilisant Vault.",
-      "action": "tester",
-      "confiance": "elevee"
-    }
-  ]
+  "date": "2026-12-12",
+  "resume_du_jour": "",
+  "items": []
 }
