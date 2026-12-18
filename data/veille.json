@@ -2,6 +2,84 @@
   "version": 1,
   "items": [
     {
+      "titre": "CVE-2026-59455 : serveur LDAP embarqué de Spring LDAP exposé sur toutes les interfaces",
+      "url": "https://spring.io/security/cve-2026-59455",
+      "source": "spring.io",
+      "date_publication": "2026-12-17",
+      "theme": "securite",
+      "resume": "Composant : spring-ldap-test (ApacheDS embarqué), gravité critique. Le serveur écoute sur toutes les interfaces avec accès anonyme, ce qui expose un annuaire pouvant contenir des données issues de la production. Versions touchées : 4.2.0, 4.1.0 à 4.1.3, 4.0.0 à 4.0.7 et lignes 3.x/2.4. Correctifs open source : 4.2.1, 4.1.4, 4.0.8 ; les lignes plus anciennes sont réservées au support entreprise. Contournement : filtrer le port par pare-feu.",
+      "importance": "Un environnement de test ou de CI utilisant spring-ldap-test peut être accessible depuis le réseau : à corriger ou isoler rapidement.",
+      "action": "corriger",
+      "confiance": "elevee",
+      "id": "7f26df73bdf02117ede343355e381bcc6565e514",
+      "date_ajout": "2026-12-18"
+    },
+    {
+      "titre": "CVE-2026-123897 : déni de service dans Spring Framework via l'auto-croissance des collections",
+      "url": "https://spring.io/security/cve-2026-123897",
+      "source": "spring.io",
+      "date_publication": "2026-12-17",
+      "theme": "securite",
+      "resume": "Composant : Spring Framework, gravité haute. Un DataBinder configuré en accès direct aux champs ne limite pas l'auto-croissance des tableaux et listes, ce qui permet d'épuiser le heap. Touchées : 7.0.0 à 7.0.10.1, 6.2.0 à 6.2.21 et lignes antérieures. Correctif open source : 7.0.11 ; les lignes 6.x et 5.x passent par le support entreprise. Désactiver autoGrowNestedPaths seul ne suffit pas.",
+      "importance": "Vérifier les @InitBinder qui appellent initDirectFieldAccess() sur des données non fiables, puis monter en 7.0.11.",
+      "action": "corriger",
+      "confiance": "elevee",
+      "id": "50e1fa35cdc9ee0440bf7828cb5e17f42c8b992f",
+      "date_ajout": "2026-12-18"
+    },
+    {
+      "titre": "CVE-2026-123882 : liste d'autorisation de désérialisation JSON contournable dans Spring Integration",
+      "url": "https://spring.io/security/cve-2026-123882",
+      "source": "spring.io",
+      "date_publication": "2026-12-17",
+      "theme": "securite",
+      "resume": "Composant : Spring Integration (utilitaires Jackson), gravité haute. L'allowlist ne contrôle que la classe de base du type ID : les tableaux sont acceptés d'office et les types génériques ne sont pas vérifiés, ce qui permet d'instancier des classes exclues. Touchées : 7.2.0, 7.1.0-7.1.3, 7.0.0-7.0.8, 6.5.x, 6.4.x. Correctifs open source : 7.2.1, 7.1.4, 7.0.9.",
+      "importance": "Concerne les équipes qui désérialisent du JSON typé via Spring Integration : mise à jour nécessaire.",
+      "action": "corriger",
+      "confiance": "elevee",
+      "id": "b78b91ff264182cc65a6d26361962fc48746ecc8",
+      "date_ajout": "2026-12-18"
+    },
+    {
+      "titre": "CVE-2026-123883 : l'allowlist d'environnement ne protège pas l'endpoint busenv de Spring Cloud Bus",
+      "url": "https://spring.io/security/cve-2026-123883",
+      "source": "spring.io",
+      "date_publication": "2026-12-17",
+      "theme": "securite",
+      "resume": "Composant : Spring Cloud Commons, gravité haute. Le correctif précédent (CVE-2026-59284) a ajouté une allowlist pour /actuator/env, mais l'endpoint équivalent busenv de Spring Cloud Bus permet toujours de modifier l'environnement sans ce contrôle. Touchées : 5.1.0, 5.0.3 à 5.0.5, 4.3.4, 4.2.7, 3.1.11. Correctifs open source : 5.1.1 et 5.0.6.",
+      "importance": "Les architectures utilisant Spring Cloud Bus doivent mettre à jour ou restreindre l'accès à busenv.",
+      "action": "corriger",
+      "confiance": "elevee",
+      "id": "e807ee5848ff724ac9c9eb9643e74f97ea409d2f",
+      "date_ajout": "2026-12-18"
+    },
+    {
+      "titre": "Spring renforce la gestion des en-têtes Forwarded et X-Forwarded-*",
+      "url": "https://spring.io/blog/2026/12/17/forwarded-headers-safer-defaults",
+      "source": "spring.io",
+      "date_publication": "2026-12-17",
+      "theme": "java",
+      "resume": "Suite à un signalement : de nombreux proxys ignorent l'en-tête Forwarded (RFC 7239), ce qui rend son traitement risqué. Spring Framework 7.1 permet de n'utiliser qu'un seul type d'en-tête, avec X-Forwarded-Prefix désactivé par défaut (rétroporté en 7.0.9). Spring Boot 4.2 regroupe les réglages sous server.request.header.forwarded et déprécie server.forward-headers-strategy.",
+      "importance": "Il faut choisir explicitement le type d'en-tête et s'assurer que le proxy en bordure nettoie les en-têtes clients.",
+      "action": "migrer",
+      "confiance": "elevee",
+      "id": "a2151595450199546ce4d8127b0a2f7efcc52973",
+      "date_ajout": "2026-12-18"
+    },
+    {
+      "titre": "Spring Batch 6.1.1 et 6.0.7 disponibles",
+      "url": "https://spring.io/blog/2026/12/17/spring-batch-6",
+      "source": "spring.io",
+      "date_publication": "2026-12-17",
+      "theme": "java",
+      "resume": "Versions correctives de Spring Batch publiées sur Maven Central : 6.1.1 et 6.0.7. L'annonce se limite à mentionner des corrections de bugs, des améliorations, de la documentation et des mises à jour de dépendances ; le détail figure dans les notes de version GitHub.",
+      "importance": "Mise à jour de routine pour les équipes utilisant Spring Batch 6.",
+      "action": "surveiller",
+      "confiance": "elevee",
+      "id": "4370bae8a80069ee0572612016c35fe7be362c4b",
+      "date_ajout": "2026-12-18"
+    },
+    {
       "titre": "Spring Vault : certificats TLS gérés et renouvelés automatiquement",
       "url": "https://spring.io/blog/2026/12/10/vault-managed-certificates",
       "source": "spring.io",
@@ -679,6 +757,10 @@
     }
   ],
   "syntheses": [
+    {
+      "date": "2026-12-18",
+      "resume": "Vague d'avis de sécurité Spring publiée le 17 décembre : une faille critique dans spring-ldap-test (serveur LDAP embarqué exposé sur toutes les interfaces) et plusieurs failles HIGH (Spring Framework, Spring Integration, Spring Cloud Commons). Spring durcit aussi la gestion des en-têtes Forwarded / X-Forwarded-*. Rien de notable aujourd'hui sur l'architecture hexagonale ou C4 dans les sources primaires consultées."
+    },
     {
       "date": "2026-12-11",
       "resume": "Journée calme. Spring publie la seconde partie de sa série sur les secrets et certificats gérés avec Spring Vault (renouvellement automatique, SslBundle, mTLS). Aucune nouvelle alerte de sécurité repérée. Sources infoq.com et inside.java inaccessibles depuis la session : couverture JDK partielle."
