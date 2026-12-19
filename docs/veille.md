@@ -3,6 +3,52 @@
 > Flux RSS : https://pogauh.github.io/veille_technologique/feed.xml
 
 
+## 2026-12-19
+
+**Résumé du jour.** Journée calme (samedi) : le cycle de correctifs Spring du 17-18 décembre se poursuit. Spring Cloud 2026.0.1 corrige plusieurs failles (Config Server, Gateway) et Spring AI 2.1.1/2.0.4 traite trois CVE. Deux avis Spring non encore relayés : traversée de chemin FreeMarker (Framework) et fuite de cache dans Spring Cloud Gateway. Peu de signaux fiables sur le thème hexagonal et C4 aujourd'hui.
+
+
+### Java
+
+#### [Spring Tools 5.5 : donner aux agents de code une vue applicative de Spring](https://spring.io/blog/2026/12/17/spring-tools-for-all-your-agents)
+*spring.io · publié le 2026-12-17 · confiance : élevée · action : lire*
+
+Martin Lippert montre dix requêtes pour des agents de code (Claude Code, Copilot CLI, Codex, OpenCode) qui s'appuient sur Spring Tools : validation de configuration, migration vers Spring Boot 4.2, recherche de points d'entrée ou de beans. L'article signale aussi des limites, un agent n'affichant pas un diagnostic remonté aux autres.
+
+**Pourquoi c'est important :** Piste concrète pour outiller les migrations Spring Boot avec des agents, article de l'éditeur donc partisan.
+
+
+### Sécurité
+
+#### [Spring Cloud 2026.0.1 : correctifs de sécurité Config Server et Gateway](https://spring.io/blog/2026/12/18/spring-cloud-2026-0-1-has-been-released)
+*spring.io · publié le 2026-12-18 · confiance : élevée · action : migrer*
+
+La release Spring Cloud 2026.0.1 (Paddington), construite sur Spring Boot 4.2.1, met à jour Commons, Config, Gateway, Consul et OpenFeign. Elle corrige un contournement de la vérification de signature des webhooks dans Config Server, une traversée de chemin dans la gestion gRPC de Gateway et un risque de déni de service lié à la mémoire. Les numéros de CVE ne sont pas détaillés ici.
+
+**Pourquoi c'est important :** Les équipes qui utilisent Config Server ou Gateway doivent planifier la montée de version rapidement.
+
+#### [Spring AI 2.1.1 et 2.0.4 : trois CVE corrigées et SDK mis à jour](https://spring.io/blog/2026/12/18/spring-ai-2-1-1-and-2-0-4-available-now)
+*spring.io · publié le 2026-12-18 · confiance : élevée · action : migrer*
+
+Spring AI 2.1.1 (sur Boot 4.2.1) et 2.0.4 (sur Boot 4.1.4) corrigent CVE-2026-59490, CVE-2026-59491 et CVE-2026-59493. Les versions mettent aussi à jour le SDK MCP Java, le SDK Anthropic Java 3.18.0 et le SDK Google GenAI 2.7.0, et corrigent plusieurs bugs de streaming et d'observabilité.
+
+**Pourquoi c'est important :** Montée de version recommandée pour tout projet Spring AI en production à cause des trois CVE.
+
+#### [CVE-2026-123896 : traversée de chemin via SpringTemplateLoader (FreeMarker)](https://spring.io/security/cve-2026-123896)
+*spring.io · publié le 2026-12-17 · confiance : élevée · action : corriger*
+
+Spring Framework, intégration FreeMarker : un contrôleur qui renvoie un nom de vue construit à partir d'une entrée non fiable permet à des séquences encodées en pourcentage de sortir du répertoire de templates. Gravité moyenne. Versions concernées : 7.1.0, 7.0.0 à 7.0.11, 6.2.x et antérieures ; correctifs OSS : 7.1.1 et 7.0.12 (les branches 6.x et 5.3 ne sont corrigées qu'en support entreprise).
+
+**Pourquoi c'est important :** À vérifier si des noms de vues dépendent d'entrées utilisateur ; sinon l'application n'est pas touchée.
+
+#### [CVE-2026-123901 : fuite de réponses du cache local de Spring Cloud Gateway](https://spring.io/security/cve-2026-123901)
+*spring.io · publié le 2026-12-17 · confiance : élevée · action : corriger*
+
+Le filtre de cache de réponse local de Spring Cloud Gateway peut renvoyer à un client une réponse générée pour un autre. Gravité moyenne. Versions concernées : 5.1.0, 5.0.0 à 5.0.5, 4.3.0 à 4.3.7 et 4.0.0 à 4.2.11 ; correctifs OSS : 5.1.1 et 5.0.6. Contournement : désactiver le cache sur les routes spécifiques à un client ou envoyer Cache-Control: no-store.
+
+**Pourquoi c'est important :** Risque de fuite de données entre utilisateurs si le cache local est activé sur la passerelle.
+
+
 ## 2026-12-18
 
 **Résumé du jour.** Vague d'avis de sécurité Spring publiée le 17 décembre : une faille critique dans spring-ldap-test (serveur LDAP embarqué exposé sur toutes les interfaces) et plusieurs failles HIGH (Spring Framework, Spring Integration, Spring Cloud Commons). Spring durcit aussi la gestion des en-têtes Forwarded / X-Forwarded-*. Rien de notable aujourd'hui sur l'architecture hexagonale ou C4 dans les sources primaires consultées.

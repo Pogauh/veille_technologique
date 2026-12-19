@@ -1,71 +1,60 @@
 {
-  "date": "2026-12-18",
-  "resume_du_jour": "Vague d'avis de sécurité Spring publiée le 17 décembre : une faille critique dans spring-ldap-test (serveur LDAP embarqué exposé sur toutes les interfaces) et plusieurs failles HIGH (Spring Framework, Spring Integration, Spring Cloud Commons). Spring durcit aussi la gestion des en-têtes Forwarded / X-Forwarded-*. Rien de notable aujourd'hui sur l'architecture hexagonale ou C4 dans les sources primaires consultées.",
+  "date": "2026-12-19",
+  "resume_du_jour": "Journée calme (samedi) : le cycle de correctifs Spring du 17-18 décembre se poursuit. Spring Cloud 2026.0.1 corrige plusieurs failles (Config Server, Gateway) et Spring AI 2.1.1/2.0.4 traite trois CVE. Deux avis Spring non encore relayés : traversée de chemin FreeMarker (Framework) et fuite de cache dans Spring Cloud Gateway. Peu de signaux fiables sur le thème hexagonal et C4 aujourd'hui.",
   "items": [
     {
-      "titre": "CVE-2026-59455 : serveur LDAP embarqué de Spring LDAP exposé sur toutes les interfaces",
-      "url": "https://spring.io/security/cve-2026-59455",
+      "titre": "Spring Cloud 2026.0.1 : correctifs de sécurité Config Server et Gateway",
+      "url": "https://spring.io/blog/2026/12/18/spring-cloud-2026-0-1-has-been-released",
       "source": "spring.io",
-      "date_publication": "2026-12-17",
+      "date_publication": "2026-12-18",
       "theme": "securite",
-      "resume": "Composant : spring-ldap-test (ApacheDS embarqué), gravité critique. Le serveur écoute sur toutes les interfaces avec accès anonyme, ce qui expose un annuaire pouvant contenir des données issues de la production. Versions touchées : 4.2.0, 4.1.0 à 4.1.3, 4.0.0 à 4.0.7 et lignes 3.x/2.4. Correctifs open source : 4.2.1, 4.1.4, 4.0.8 ; les lignes plus anciennes sont réservées au support entreprise. Contournement : filtrer le port par pare-feu.",
-      "importance": "Un environnement de test ou de CI utilisant spring-ldap-test peut être accessible depuis le réseau : à corriger ou isoler rapidement.",
-      "action": "corriger",
-      "confiance": "elevee"
-    },
-    {
-      "titre": "CVE-2026-123897 : déni de service dans Spring Framework via l'auto-croissance des collections",
-      "url": "https://spring.io/security/cve-2026-123897",
-      "source": "spring.io",
-      "date_publication": "2026-12-17",
-      "theme": "securite",
-      "resume": "Composant : Spring Framework, gravité haute. Un DataBinder configuré en accès direct aux champs ne limite pas l'auto-croissance des tableaux et listes, ce qui permet d'épuiser le heap. Touchées : 7.0.0 à 7.0.10.1, 6.2.0 à 6.2.21 et lignes antérieures. Correctif open source : 7.0.11 ; les lignes 6.x et 5.x passent par le support entreprise. Désactiver autoGrowNestedPaths seul ne suffit pas.",
-      "importance": "Vérifier les @InitBinder qui appellent initDirectFieldAccess() sur des données non fiables, puis monter en 7.0.11.",
-      "action": "corriger",
-      "confiance": "elevee"
-    },
-    {
-      "titre": "CVE-2026-123882 : liste d'autorisation de désérialisation JSON contournable dans Spring Integration",
-      "url": "https://spring.io/security/cve-2026-123882",
-      "source": "spring.io",
-      "date_publication": "2026-12-17",
-      "theme": "securite",
-      "resume": "Composant : Spring Integration (utilitaires Jackson), gravité haute. L'allowlist ne contrôle que la classe de base du type ID : les tableaux sont acceptés d'office et les types génériques ne sont pas vérifiés, ce qui permet d'instancier des classes exclues. Touchées : 7.2.0, 7.1.0-7.1.3, 7.0.0-7.0.8, 6.5.x, 6.4.x. Correctifs open source : 7.2.1, 7.1.4, 7.0.9.",
-      "importance": "Concerne les équipes qui désérialisent du JSON typé via Spring Integration : mise à jour nécessaire.",
-      "action": "corriger",
-      "confiance": "elevee"
-    },
-    {
-      "titre": "CVE-2026-123883 : l'allowlist d'environnement ne protège pas l'endpoint busenv de Spring Cloud Bus",
-      "url": "https://spring.io/security/cve-2026-123883",
-      "source": "spring.io",
-      "date_publication": "2026-12-17",
-      "theme": "securite",
-      "resume": "Composant : Spring Cloud Commons, gravité haute. Le correctif précédent (CVE-2026-59284) a ajouté une allowlist pour /actuator/env, mais l'endpoint équivalent busenv de Spring Cloud Bus permet toujours de modifier l'environnement sans ce contrôle. Touchées : 5.1.0, 5.0.3 à 5.0.5, 4.3.4, 4.2.7, 3.1.11. Correctifs open source : 5.1.1 et 5.0.6.",
-      "importance": "Les architectures utilisant Spring Cloud Bus doivent mettre à jour ou restreindre l'accès à busenv.",
-      "action": "corriger",
-      "confiance": "elevee"
-    },
-    {
-      "titre": "Spring renforce la gestion des en-têtes Forwarded et X-Forwarded-*",
-      "url": "https://spring.io/blog/2026/12/17/forwarded-headers-safer-defaults",
-      "source": "spring.io",
-      "date_publication": "2026-12-17",
-      "theme": "java",
-      "resume": "Suite à un signalement : de nombreux proxys ignorent l'en-tête Forwarded (RFC 7239), ce qui rend son traitement risqué. Spring Framework 7.1 permet de n'utiliser qu'un seul type d'en-tête, avec X-Forwarded-Prefix désactivé par défaut (rétroporté en 7.0.9). Spring Boot 4.2 regroupe les réglages sous server.request.header.forwarded et déprécie server.forward-headers-strategy.",
-      "importance": "Il faut choisir explicitement le type d'en-tête et s'assurer que le proxy en bordure nettoie les en-têtes clients.",
+      "resume": "La release Spring Cloud 2026.0.1 (Paddington), construite sur Spring Boot 4.2.1, met à jour Commons, Config, Gateway, Consul et OpenFeign. Elle corrige un contournement de la vérification de signature des webhooks dans Config Server, une traversée de chemin dans la gestion gRPC de Gateway et un risque de déni de service lié à la mémoire. Les numéros de CVE ne sont pas détaillés ici.",
+      "importance": "Les équipes qui utilisent Config Server ou Gateway doivent planifier la montée de version rapidement.",
       "action": "migrer",
       "confiance": "elevee"
     },
     {
-      "titre": "Spring Batch 6.1.1 et 6.0.7 disponibles",
-      "url": "https://spring.io/blog/2026/12/17/spring-batch-6",
+      "titre": "Spring AI 2.1.1 et 2.0.4 : trois CVE corrigées et SDK mis à jour",
+      "url": "https://spring.io/blog/2026/12/18/spring-ai-2-1-1-and-2-0-4-available-now",
+      "source": "spring.io",
+      "date_publication": "2026-12-18",
+      "theme": "securite",
+      "resume": "Spring AI 2.1.1 (sur Boot 4.2.1) et 2.0.4 (sur Boot 4.1.4) corrigent CVE-2026-59490, CVE-2026-59491 et CVE-2026-59493. Les versions mettent aussi à jour le SDK MCP Java, le SDK Anthropic Java 3.18.0 et le SDK Google GenAI 2.7.0, et corrigent plusieurs bugs de streaming et d'observabilité.",
+      "importance": "Montée de version recommandée pour tout projet Spring AI en production à cause des trois CVE.",
+      "action": "migrer",
+      "confiance": "elevee"
+    },
+    {
+      "titre": "CVE-2026-123896 : traversée de chemin via SpringTemplateLoader (FreeMarker)",
+      "url": "https://spring.io/security/cve-2026-123896",
+      "source": "spring.io",
+      "date_publication": "2026-12-17",
+      "theme": "securite",
+      "resume": "Spring Framework, intégration FreeMarker : un contrôleur qui renvoie un nom de vue construit à partir d'une entrée non fiable permet à des séquences encodées en pourcentage de sortir du répertoire de templates. Gravité moyenne. Versions concernées : 7.1.0, 7.0.0 à 7.0.11, 6.2.x et antérieures ; correctifs OSS : 7.1.1 et 7.0.12 (les branches 6.x et 5.3 ne sont corrigées qu'en support entreprise).",
+      "importance": "À vérifier si des noms de vues dépendent d'entrées utilisateur ; sinon l'application n'est pas touchée.",
+      "action": "corriger",
+      "confiance": "elevee"
+    },
+    {
+      "titre": "CVE-2026-123901 : fuite de réponses du cache local de Spring Cloud Gateway",
+      "url": "https://spring.io/security/cve-2026-123901",
+      "source": "spring.io",
+      "date_publication": "2026-12-17",
+      "theme": "securite",
+      "resume": "Le filtre de cache de réponse local de Spring Cloud Gateway peut renvoyer à un client une réponse générée pour un autre. Gravité moyenne. Versions concernées : 5.1.0, 5.0.0 à 5.0.5, 4.3.0 à 4.3.7 et 4.0.0 à 4.2.11 ; correctifs OSS : 5.1.1 et 5.0.6. Contournement : désactiver le cache sur les routes spécifiques à un client ou envoyer Cache-Control: no-store.",
+      "importance": "Risque de fuite de données entre utilisateurs si le cache local est activé sur la passerelle.",
+      "action": "corriger",
+      "confiance": "elevee"
+    },
+    {
+      "titre": "Spring Tools 5.5 : donner aux agents de code une vue applicative de Spring",
+      "url": "https://spring.io/blog/2026/12/17/spring-tools-for-all-your-agents",
       "source": "spring.io",
       "date_publication": "2026-12-17",
       "theme": "java",
-      "resume": "Versions correctives de Spring Batch publiées sur Maven Central : 6.1.1 et 6.0.7. L'annonce se limite à mentionner des corrections de bugs, des améliorations, de la documentation et des mises à jour de dépendances ; le détail figure dans les notes de version GitHub.",
-      "importance": "Mise à jour de routine pour les équipes utilisant Spring Batch 6.",
-      "action": "surveiller",
+      "resume": "Martin Lippert montre dix requêtes pour des agents de code (Claude Code, Copilot CLI, Codex, OpenCode) qui s'appuient sur Spring Tools : validation de configuration, migration vers Spring Boot 4.2, recherche de points d'entrée ou de beans. L'article signale aussi des limites, un agent n'affichant pas un diagnostic remonté aux autres.",
+      "importance": "Piste concrète pour outiller les migrations Spring Boot avec des agents, article de l'éditeur donc partisan.",
+      "action": "lire",
       "confiance": "elevee"
     }
   ]
