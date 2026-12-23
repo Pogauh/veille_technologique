@@ -3,6 +3,21 @@
 > Flux RSS : https://pogauh.github.io/veille_technologique/feed.xml
 
 
+## 2026-12-23
+
+**Résumé du jour.** Journée calme. Seul élément notable dans la fenêtre : le récapitulatif hebdomadaire Spring du 22 décembre, qui rappelle les valeurs par défaut plus sûres pour les en-têtes Forwarded (Spring Framework 7.1 / Boot 4.2). Aucun nouveau CVE dans ce récapitulatif.
+
+
+### Java
+
+#### [This Week in Spring du 22 décembre 2026 : en-têtes Forwarded plus sûrs, Arconia 1.0](https://spring.io/blog/2026/12/22/this-week-in-spring-december-22nd-2026)
+*spring.io · publié le 2026-12-22 · confiance : élevée · action : lire*
+
+Le récapitulatif signale les nouveaux comportements par défaut de Spring Framework 7.1 et Spring Boot 4.2 : choix explicite entre X-Forwarded-* et Forwarded, avec confiance limitée aux proxys de confiance. Il mentionne aussi la sortie d'Arconia 1.0, une boîte à outils pour Spring Boot, et la dépréciation de gpt-5-mini, modèle OpenAI par défaut de Spring AI. Aucun CVE n'y figure.
+
+**Pourquoi c'est important :** Les équipes derrière un reverse proxy doivent vérifier que leur proxy écrase les en-têtes Forwarded fournis par les clients avant de migrer.
+
+
 ## 2026-12-19
 
 **Résumé du jour.** Journée calme (samedi) : le cycle de correctifs Spring du 17-18 décembre se poursuit. Spring Cloud 2026.0.1 corrige plusieurs failles (Config Server, Gateway) et Spring AI 2.1.1/2.0.4 traite trois CVE. Deux avis Spring non encore relayés : traversée de chemin FreeMarker (Framework) et fuite de cache dans Spring Cloud Gateway. Peu de signaux fiables sur le thème hexagonal et C4 aujourd'hui.
@@ -611,19 +626,4 @@ Spring Boot 4.1.2 apporte 126 corrections de bogues, mises à jour de documentat
 Le train de versions Spring Cloud 2026.0.0 atteint sa première release candidate, en parallèle de la version corrective 2025.1.4 (Northfields). Le contenu détaillé n'a pas été relu en profondeur : se référer à l'annonce.
 
 **Pourquoi c'est important :** À suivre pour les équipes utilisant Spring Cloud, en lien avec Spring Boot 4.2.
-
-
-## 2026-10-23
-
-**Résumé du jour.** Journée calme : seule nouveauté vérifiée en source primaire, la sortie de Spring Batch 6.1.0-RC1 et du correctif 6.0.6. Le CPU Oracle d'octobre (Java SE) a déjà été publié dans une édition précédente.
-
-
-### Java
-
-#### [Spring Batch 6.1.0-RC1 et 6.0.6 disponibles sur Maven Central](https://spring.io/blog/2026/10/22/spring-batch-6)
-*spring.io · publié le 2026-10-22 · confiance : élevée · action : tester*
-
-La RC1 de Spring Batch 6.1 apporte l'annotation @JobParameter, un PageableItemReader basé sur Pageable de Spring Data, un support JSON indépendant de la bibliothèque (JsonLineAggregator) et des DAO JDBC passés à JdbcClient, dont les constructeurs sans argument disparaissent. Moins de requêtes SQL au redémarrage de jobs ; une partie de ces gains figure aussi dans le correctif 6.0.6.
-
-**Pourquoi c'est important :** Les projets batch peuvent tester la RC1 et anticiper la rupture sur les constructeurs des DAO JDBC.
 
