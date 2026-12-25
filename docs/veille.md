@@ -3,6 +3,31 @@
 > Flux RSS : https://pogauh.github.io/veille_technologique/feed.xml
 
 
+## 2026-12-25
+
+**Résumé du jour.** Journée calme (veille de Noël). Seule nouveauté vérifiée en source primaire : les versions correctives de Spring for Apache Kafka (4.2.1, 4.1.4, 4.0.10) publiées le 24 décembre. Elles corrigent la faille CVE-2026-59498 (sévérité faible) et la branche 4.0.x atteint sa fin de support OSS.
+
+
+### Java
+
+#### [Spring for Apache Kafka 4.2.1, 4.1.4 et 4.0.10 : correctifs et fin de la branche 4.0.x](https://spring.io/blog/2026/12/24/spring-kafka-4)
+*spring.io · publié le 2026-12-24 · confiance : élevée · action : migrer*
+
+Trois versions correctives de Spring for Apache Kafka sont disponibles sur Maven Central. Elles corrigent plusieurs bugs (retry topics, récupération des BatchListenerFailedException, pause après rééquilibrage coopératif, ReplyingKafkaTemplate) et s'alignent sur Spring Framework 7.1.1 ou 7.0.12. La version 4.0.10 est la dernière publication OSS de la branche 4.0.x.
+
+**Pourquoi c'est important :** Les équipes sur la branche 4.0.x doivent planifier une migration vers 4.1.x ou 4.2.x, car il n'y aura plus de correctifs OSS.
+
+
+### Sécurité
+
+#### [CVE-2026-59498 : déni de service via ExceptionMatcher dans Spring Kafka](https://spring.io/security/cve-2026-59498)
+*spring.io · publié le 2026-12-17 · confiance : élevée · action : corriger*
+
+Composant : Spring for Apache Kafka, versions 4.0.0 à 4.0.9, 4.1.0 à 4.1.3 et 4.2.0. La classification des exceptions imbriquées profondément prend un temps exponentiel, ce qui peut bloquer les consommateurs et provoquer des rééquilibrages répétés. Gravité faible (vecteur CVSS 3.1 AV:N/AC:H/PR:L). Correctifs : 4.0.10, 4.1.4, 4.2.1 ; contournement possible en évitant les chaînes de causes profondes.
+
+**Pourquoi c'est important :** Concerne les consommateurs lisant des topics alimentables par un tiers ; la mise à jour est sans risque et recommandée.
+
+
 ## 2026-12-23
 
 **Résumé du jour.** Journée calme. Seul élément notable dans la fenêtre : le récapitulatif hebdomadaire Spring du 22 décembre, qui rappelle les valeurs par défaut plus sûres pour les en-têtes Forwarded (Spring Framework 7.1 / Boot 4.2). Aucun nouveau CVE dans ce récapitulatif.
